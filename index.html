@@ -1,0 +1,418 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Jeremiah O'Sullivan — Validator Operator &amp; Proof Engineer</title>
+<meta name="description" content="Jeremiah O'Sullivan — home-staking validator operator (Lido CSM &amp; SSV), and proof engineer working on Left to Prove. 128 ETH live across four Ethereum validators, and a machine-checked Rocq proof of echo.">
+<meta property="og:title" content="Jeremiah O'Sullivan — Validator Operator &amp; Proof Engineer">
+<meta property="og:description" content="Home-staking validator operator (Lido CSM &amp; SSV) and proof engineer. Live validator status, machine-checked proofs, and open-source infrastructure.">
+<meta property="og:type" content="profile">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="stylesheet" href="css/style.css">
+<link rel="icon" href="data:image/svg+xml,<svg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 32 32'><circle cx='16' cy='16' r='13' fill='none' stroke='%233fbf7f' stroke-width='3'/><circle cx='16' cy='16' r='4' fill='%23f5a623'/></svg>">
+</head>
+<body>
+
+<header class="site">
+  <div class="wrap">
+    <a class="brand" href="#top"><span class="dot"></span>jer117</a>
+    <nav class="top">
+      <a href="#validators">Validators</a>
+      <a href="#proof">Proofs</a>
+      <a href="#bloom">Bloom</a>
+      <a href="#axol">Axol</a>
+      <a href="#stack">Stack</a>
+      <a href="#repos">Repos</a>
+      <a href="https://github.com/jer117" rel="noopener">GitHub</a>
+    </nav>
+  </div>
+</header>
+
+<div id="top" class="wrap">
+
+  <section class="hero">
+    <h1>Jeremiah O'Sullivan<br><span class="accent">Validator operator &amp; proof engineer</span></h1>
+    <p class="role">
+      <strong>Kerry, Ireland</strong> — running validators from home, and teaching machines to
+      prove Unix behaves.
+    </p>
+    <p class="lede">
+      I run Ethereum validators on my own hardware under Lido's CSM and SSV programmes, and
+      I build the infrastructure that makes them reproducible — Ansible roles, container
+      images, node collectors. Recently I've been proving things formally with Rocq: a
+      machine-checked proof that <code>echo</code> joins its operands correctly, contributed
+      upstream to <a href="https://lefttoprove.com" rel="noopener">Left to Prove</a>.
+    </p>
+    <div class="cta-row">
+      <a class="btn primary" href="#validators">See the live validators</a>
+      <a class="btn" href="https://github.com/jer117" rel="noopener">github.com/jer117</a>
+      <a class="btn" href="https://bloom.directory/" rel="noopener">Bloom</a>
+      <a class="btn" href="https://axol.io" rel="noopener">Axol</a>
+    </div>
+
+    <div class="stats" style="margin-top:44px">
+      <div class="stat">
+        <div class="k">Validators online</div>
+        <div class="v" id="s-valcount">4</div>
+        <div class="s"><span class="pulse"></span>all active, none slashed</div>
+      </div>
+      <div class="stat">
+        <div class="k">Total stake</div>
+        <div class="v" id="s-stake">128.02<small> ETH</small></div>
+        <div class="s">across CSM and SSV</div>
+      </div>
+      <div class="stat">
+        <div class="k">Own repos</div>
+        <div class="v">24</div>
+        <div class="s">17 more forked upstream</div>
+      </div>
+      <div class="stat">
+        <div class="k">Proved milestones</div>
+        <div class="v">1</div>
+        <div class="s">Rocq, zero admits</div>
+      </div>
+    </div>
+  </section>
+
+  <section id="validators">
+    <div class="sec-head">
+      <div class="eyebrow">01 — Validators</div>
+      <h2>Four validators, running from home</h2>
+      <p>
+        Status, balance and slashing record are read live from the Ethereum beacon chain
+        (publicnode) at page load — not a screenshot. One validator on Lido's CSM programme,
+        three on the Lido SSV cluster.
+      </p>
+    </div>
+
+    <div class="val-grid">
+
+      <article class="val" id="val-csm">
+        <div class="val-top">
+          <div>
+            <div class="val-name">Lido CSM</div>
+            <div class="val-sub">Community Staking Module · solo operator</div>
+          </div>
+          <span class="pill live" data-status="Live">live</span>
+        </div>
+        <div class="val-rows">
+          <div class="val-row"><span class="lbl">Validator index</span><span class="num">2213469</span></div>
+          <div class="val-row"><span class="lbl">Balance</span><span class="num amber" data-balance>—</span></div>
+          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH</span></div>
+          <div class="val-row"><span class="lbl">Slashed</span><span class="num green" data-slashed>—</span></div>
+          <div class="val-row"><span class="lbl">Activated</span><span class="num">2026-02-28</span></div>
+        </div>
+        <div class="pk">0xb58e180e2946da6c556f285b56b0705e29c388c3ebebac867a4c97d64c57d70000953f10524044d8bfc39702fb9cd269</div>
+        <div class="val-links">
+          <a class="xlink" href="https://beaconcha.in/validator/0xb58e180e2946da6c556f285b56b0705e29c388c3ebebac867a4c97d64c57d70000953f10524044d8bfc39702fb9cd269" rel="noopener">beaconcha.in ↗</a>
+          <a class="xlink" href="https://www.google.com/search?q=validator+2213469" rel="noopener">index 2213469 ↗</a>
+        </div>
+      </article>
+
+      <article class="val" id="val-ssv1">
+        <div class="val-top">
+          <div>
+            <div class="val-name">Lido SSV #1</div>
+            <div class="val-sub">Stakesaurus cluster · operator 1338</div>
+          </div>
+          <span class="pill live" data-status="Live">live</span>
+        </div>
+        <div class="val-rows">
+          <div class="val-row"><span class="lbl">Validator index</span><span class="num">1787956</span></div>
+          <div class="val-row"><span class="lbl">Balance</span><span class="num amber" data-balance>—</span></div>
+          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH</span></div>
+          <div class="val-row"><span class="lbl">Slashed</span><span class="num green" data-slashed>—</span></div>
+          <div class="val-row"><span class="lbl">Operator</span><span class="num">JerCoffeeGang</span></div>
+        </div>
+        <div class="pk">0xb0d830c0ba936350d92a5439188451d025c640bf7ab6d0a2887473b6101ccef7f6f9f62df09a314ddea4fa6c8f36886f</div>
+        <div class="val-links">
+          <a class="xlink" href="https://explorer.ssv.network/mainnet/validator/b0d830c0ba936350d92a5439188451d025c640bf7ab6d0a2887473b6101ccef7f6f9f62df09a314ddea4fa6c8f36886f" rel="noopener">SSV explorer ↗</a>
+        </div>
+      </article>
+
+      <article class="val" id="val-ssv2">
+        <div class="val-top">
+          <div>
+            <div class="val-name">Lido SSV #2</div>
+            <div class="val-sub">Stakesaurus cluster · operator 1338</div>
+          </div>
+          <span class="pill live" data-status="Live">live</span>
+        </div>
+        <div class="val-rows">
+          <div class="val-row"><span class="lbl">Validator index</span><span class="num">1787963</span></div>
+          <div class="val-row"><span class="lbl">Balance</span><span class="num amber" data-balance>—</span></div>
+          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH</span></div>
+          <div class="val-row"><span class="lbl">Slashed</span><span class="num green" data-slashed>—</span></div>
+          <div class="val-row"><span class="lbl">Operator</span><span class="num">JerCoffeeGang</span></div>
+        </div>
+        <div class="pk">0xa347eb5761942e31496258cc676c755b0c4300bdb4b197b8511e780d04f6514fed10df0bf401608e29c7c65e9480420e</div>
+        <div class="val-links">
+          <a class="xlink" href="https://explorer.ssv.network/mainnet/validator/a347eb5761942e31496258cc676c755b0c4300bdb4b197b8511e780d04f6514fed10df0bf401608e29c7c65e9480420e" rel="noopener">SSV explorer ↗</a>
+        </div>
+      </article>
+
+      <article class="val" id="val-ssv3">
+        <div class="val-top">
+          <div>
+            <div class="val-name">Lido SSV #3</div>
+            <div class="val-sub">Stakesaurus cluster · operator 1338</div>
+          </div>
+          <span class="pill live" data-status="Live">live</span>
+        </div>
+        <div class="val-rows">
+          <div class="val-row"><span class="lbl">Validator index</span><span class="num">1787962</span></div>
+          <div class="val-row"><span class="lbl">Balance</span><span class="num amber" data-balance>—</span></div>
+          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH</span></div>
+          <div class="val-row"><span class="lbl">Slashed</span><span class="num green" data-slashed>—</span></div>
+          <div class="val-row"><span class="lbl">Operator</span><span class="num">JerCoffeeGang</span></div>
+        </div>
+        <div class="pk">0x813675ee256700559443591c3f26634aaa370e5790a5b6bfacd7d17212cac9c77434cc91a8cd59c8fb9c52beb38a6526</div>
+        <div class="val-links">
+          <a class="xlink" href="https://explorer.ssv.network/mainnet/validator/813675ee256700559443591c3f26634aaa370e5790a5b6bfacd7d17212cac9c77434cc91a8cd59c8fb9c52beb38a6526" rel="noopener">SSV explorer ↗</a>
+        </div>
+      </article>
+
+    </div>
+
+    <p class="note">
+      Balances and slashing status refresh from
+      <code>ethereum-beacon-api.publicnode.com</code> when the page loads.
+      The CSM validator was activated in the epoch of 28 February 2026, ahead of the
+      planned March 2026 activation window.
+    </p>
+  </section>
+
+  <section id="proof">
+    <div class="sec-head">
+      <div class="eyebrow">02 — Formal proof</div>
+      <h2>Proving that <code>echo</code> works</h2>
+      <p>
+        <a href="https://lefttoprove.com" rel="noopener">Left to Prove</a> is a directory for
+        implementing Unix utilities in WebAssembly with machine-checked proofs. I contributed
+        the <code>echo</code> target: a Rocq theorem that the compiled Wasm joins its operands
+        with a single space and appends LF, proven against the actual assembled bytes.
+      </p>
+    </div>
+
+    <div class="proof-grid">
+      <div class="proof">
+        <h3>echo.join — proved</h3>
+        <div class="meta">99 lemmas · no <code>admit</code> · contract-typed</div>
+        <div class="code"><span class="cmt">(* targets/echo/Echo.v:2298 *)</span>
+<span class="kw">Theorem</span> join_accepted :
+  <span class="str">EchoContract.join</span> root_bytes echo_bytes.</div>
+        <div class="ci">
+          <img src="https://github.com/jen117-droid/lefttoprove/actions/workflows/verify.yml/badge.svg?branch=echo-proof-60r" alt="Proof review status">
+          <span class="ci-name">Proof review</span>
+        </div>
+        <div class="ci">
+          <img src="https://github.com/jen117-droid/lefttoprove/actions/workflows/recheck.yml/badge.svg?branch=echo-proof-60r" alt="Recheck proofs status">
+          <span class="ci-name">Recheck proofs</span>
+        </div>
+      </div>
+
+      <div class="proof">
+        <h3>Scope &amp; contract</h3>
+        <div class="meta">the <code>echo</code> target's specification</div>
+        <p style="font-size:14px;color:var(--fg-dim);margin:0 0 12px">
+          The scope pins the observable claim: no escape expansion, no hyphen-led
+          operands, NUL-free arguments, all operand bytes preserved including empty
+          operands. Eleven fixtures were checked against GNU coreutils <code>echo</code>
+          for stdout and exit status — 11 of 11 matching.
+        </p>
+        <div class="ci">
+          <img src="https://github.com/jen117-droid/lefttoprove/actions/workflows/verify.yml/badge.svg?branch=echo-scope-60" alt="Scope validation status">
+          <span class="ci-name">Scope validation</span>
+        </div>
+        <div class="val-links" style="margin-top:10px">
+          <a class="xlink" href="https://github.com/bloom-directory/lefttoprove/pull/27" rel="noopener">Upstream scope PR #27 ↗</a>
+          <a class="xlink" href="https://github.com/jen117-droid/lefttoprove/pull/4" rel="noopener">Proof PR #4 ↗</a>
+        </div>
+      </div>
+    </div>
+
+    <p class="note">
+      The proof compiles and passes <code>rocqchk</code> against the current root artifact
+      and prints <code>root I/O and echo proofs checked.</code> Only classical logic,
+      functional extensionality and WasmCert's <code>SIMD_ops</code> string axioms are
+      assumed — no <code>Admitted</code>, no <code>Axiom</code>.
+    </p>
+  </section>
+
+  <section id="bloom">
+    <div class="sec-head">
+      <div class="eyebrow">03 — Bloom</div>
+      <h2>Financial actions that an agent can take, safely</h2>
+      <p>
+        Bloom is the programmable financial harness for AI agents: the whole chain as
+        files, spend limits an agent can't break, and a Sealed Approval for anything
+        outside them. I run my own agent stack on top of it.
+      </p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://bloom.directory/" rel="noopener">
+        <div class="tag">bloom.directory</div>
+        <h3>The financial harness</h3>
+        <p>Filesystem-native wallets, petals, and sealed approvals. No private keys or
+           API keys inside the agent's reach.</p>
+        <div class="go">bloom.directory →</div>
+      </a>
+      <a class="card" href="https://github.com/jer117/bloom-petal-cowswap" rel="noopener">
+        <div class="tag">petal</div>
+        <h3>CoW Protocol petal</h3>
+        <p>Quotes, allowances, account orders and reviewable order flow for
+           CoW Swap, exposed as a Bloom petal.</p>
+        <div class="go">github.com/jer117/bloom-petal-cowswap →</div>
+      </a>
+      <a class="card" href="https://bloom.directory/SETUP.md" rel="noopener">
+        <div class="tag">setup</div>
+        <h3>Install the skill</h3>
+        <p>One command to add the Bloom skill to an agent, then follow it to connect a
+           wallet or authorise a transaction.</p>
+        <div class="go">SETUP.md →</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="axol">
+    <div class="sec-head">
+      <div class="eyebrow">04 — Axol</div>
+      <h2>The lab building Raxol</h2>
+      <p>
+        Raxol is the open-source runtime for private on-chain commerce, and
+        <code>raxol-agent</code> is the ready-to-run agent built on it. I hold RAXOL and
+        keep a price monitor running against the reserve.
+      </p>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://axol.io" rel="noopener">
+        <div class="tag">axol.io</div>
+        <h3>Axol — the lab</h3>
+        <p>Infrastructure as code with self-healing nodes. The Raxol runtime and its
+           contributor-payment agent.</p>
+        <div class="go">axol.io →</div>
+      </a>
+      <a class="card" href="https://axol.io/start" rel="noopener">
+        <div class="tag">quickstart</div>
+        <h3>Run the agent</h3>
+        <p>Download the SHA-256-pinned starter, run the local Raxol agent and a mock
+           settlement. No provider, funding or live transaction needed.</p>
+        <div class="go">axol.io/start →</div>
+      </a>
+      <a class="card" href="https://github.com/jer117?tab=repositories" rel="noopener">
+        <div class="tag">token</div>
+        <h3>RAXOL position</h3>
+        <p>837,268 RAXOL tracked with a live mid-price monitor and a rebuy rule that
+           fires when the market falls below target.</p>
+        <div class="go">github.com/jer117 →</div>
+      </a>
+    </div>
+  </section>
+
+  <section id="stack">
+    <div class="sec-head">
+      <div class="eyebrow">05 — Infrastructure</div>
+      <h2>Everything runs at home</h2>
+      <p>
+        The tools that make a home-staking operation reproducible: idempotent Ansible
+        roles, pinned container images, and small Go collectors that watch for trouble
+        before it becomes downtime.
+      </p>
+    </div>
+    <div class="cards">
+      <div class="card">
+        <div class="tag">ansible</div>
+        <h3>Home-staking roles</h3>
+        <p>Idempotent roles for Ethereum staking, Aztec, Babylon, Exocore, Elixir,
+           Osmosis and ZetaChain validators.</p>
+      </div>
+      <div class="card">
+        <div class="tag">docker</div>
+        <h3>Pinned images</h3>
+        <p>Container images for Lighthouse, Nethermind, Aztec, Babylon, Symbiotic,
+           dYdX, Cascadia and Tendermint keygen.</p>
+      </div>
+      <div class="card">
+        <div class="tag">go</div>
+        <h3>Collectors &amp; peers</h3>
+        <p>An Aztec sequencer collector and an Ethereum peer manager that checks peer
+           availability from the admin namespace API.</p>
+      </div>
+      <div class="card">
+        <div class="tag">proof</div>
+        <h3>Rocq &amp; WasmCert</h3>
+        <p>Rocq 9.0 with a local WasmCert checkout, replaying proofs with
+           <code>rocqchk</code> against assembled Wasm bytes.</p>
+      </div>
+      <div class="card">
+        <div class="tag">agent</div>
+        <h3>Hermes skills</h3>
+        <p>A published skill library and tooling for agents that operate dev
+           infrastructure and personal finance workflows.</p>
+      </div>
+      <div class="card">
+        <div class="tag">network</div>
+        <h3>Home network</h3>
+        <p>Scheduled LAN scanning for new devices and open ports, with silent
+           reporting when nothing changes.</p>
+      </div>
+    </div>
+  </section>
+
+  <section id="repos">
+    <div class="sec-head">
+      <div class="eyebrow">06 — Open source</div>
+      <h2>24 own repositories</h2>
+      <p>Plus 17 forks tracking upstream projects. The full set lives on
+         <a href="https://github.com/jer117" rel="noopener">github.com/jer117</a>.</p>
+    </div>
+    <div class="repos" id="repo-list"></div>
+  </section>
+
+  <section id="contact">
+    <div class="sec-head">
+      <div class="eyebrow">07 — Elsewhere</div>
+      <h2>Find me</h2>
+    </div>
+    <div class="cards">
+      <a class="card" href="https://github.com/jer117" rel="noopener">
+        <div class="tag">github</div>
+        <h3>jer117</h3>
+        <p>Repositories, forks and contributions. Mostly infrastructure and
+           proofs.</p>
+        <div class="go">github.com/jer117 →</div>
+      </a>
+      <a class="card" href="https://x.com/JerCoffeeGang" rel="noopener">
+        <div class="tag">x</div>
+        <h3>@JerCoffeeGang</h3>
+        <p>Where I talk about staking, proofs and the occasional build.</p>
+        <div class="go">x.com/JerCoffeeGang →</div>
+      </a>
+      <a class="card" href="https://lefttoprove.com" rel="noopener">
+        <div class="tag">lefttoprove</div>
+        <h3>Left to Prove</h3>
+        <p>The project the <code>echo</code> proof was contributed to — Unix utilities
+           in WebAssembly, with machine-checked proofs.</p>
+        <div class="go">lefttoprove.com →</div>
+      </a>
+    </div>
+  </section>
+
+</div>
+
+<footer class="site">
+  <div class="wrap">
+    <div>Jeremiah O'Sullivan — Kerry, Ireland</div>
+    <div class="foot-links">
+      <a href="https://github.com/jer117" rel="noopener">GitHub</a>
+      <a href="https://bloom.directory/" rel="noopener">Bloom</a>
+      <a href="https://axol.io" rel="noopener">Axol</a>
+      <a href="https://lefttoprove.com" rel="noopener">Left to Prove</a>
+    </div>
+  </div>
+</footer>
+
+<script src="js/site.js"></script>
+</body>
+</html>

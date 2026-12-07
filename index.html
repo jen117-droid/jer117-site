@@ -3,8 +3,16 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--
+  GitHub Pages cannot set custom HTTP response headers, so the CSP is delivered
+  via <meta http-equiv>. That form supports every directive EXCEPT frame-ancestors,
+  report-uri and sandbox (CSP3 §6.7.3 / CSP2 §3.3), so clickjacking is handled by
+  the frame-busting script in js/site.js instead. Verified by test, not assumed.
+-->
+<meta http-equiv="Content-Security-Policy" content="default-src 'self'; script-src 'self'; style-src 'self'; img-src 'self' data: https://github.com; font-src 'self'; connect-src 'self' https://ethereum-beacon-api.publicnode.com; object-src 'none'; base-uri 'self'; form-action 'none'">
+<meta name="referrer" content="strict-origin-when-cross-origin">
 <title>Jeremiah O'Sullivan — Validator Operator &amp; Proof Engineer</title>
-<meta name="description" content="Jeremiah O'Sullivan — home-staking validator operator (Lido CSM &amp; SSV), and proof engineer working on Left to Prove. 128 ETH live across four Ethereum validators, and a machine-checked Rocq proof of echo.">
+<meta name="description" content="Jeremiah O'Sullivan — home-staking validator operator (Lido CSM &amp; SSV), and proof engineer working on Left to Prove. 352 ETH live across eleven Ethereum validators, and a machine-checked Rocq proof of echo.">
 <meta property="og:title" content="Jeremiah O'Sullivan — Validator Operator &amp; Proof Engineer">
 <meta property="og:description" content="Home-staking validator operator (Lido CSM &amp; SSV) and proof engineer. Live validator status, machine-checked proofs, and open-source infrastructure.">
 <meta property="og:type" content="profile">
@@ -34,7 +42,7 @@
   <section class="hero">
     <h1>Jeremiah O'Sullivan<br><span class="accent">Validator operator &amp; proof engineer</span></h1>
     <p class="role">
-      <strong>Kerry, Ireland</strong> — running validators from home, and teaching machines to
+      <strong>Ireland</strong> — running validators from home, and teaching machines to
       prove Unix behaves.
     </p>
     <p class="lede">
@@ -51,16 +59,16 @@
       <a class="btn" href="https://axol.io" rel="noopener">Axol</a>
     </div>
 
-    <div class="stats" style="margin-top:44px">
+    <div class="stats stats-spaced">
       <div class="stat">
         <div class="k">Validators online</div>
-        <div class="v" id="s-valcount">4</div>
+        <div class="v" id="s-valcount">11</div>
         <div class="s"><span class="pulse"></span>all active, none slashed</div>
       </div>
       <div class="stat">
         <div class="k">Total stake</div>
-        <div class="v" id="s-stake">128.02<small> ETH</small></div>
-        <div class="s">across CSM and SSV</div>
+        <div class="v"><span id="s-stake">352.16</span><small> ETH</small></div>
+        <div class="s" id="s-stakesub">across CSM and SSV, none slashed</div>
       </div>
       <div class="stat">
         <div class="k">Own repos</div>
@@ -78,11 +86,12 @@
   <section id="validators">
     <div class="sec-head">
       <div class="eyebrow">01 — Validators</div>
-      <h2>Four validators, running from home</h2>
+      <h2>Eleven validators, running from home</h2>
       <p>
         Status, balance and slashing record are read live from the Ethereum beacon chain
         (publicnode) at page load — not a screenshot. One validator on Lido's CSM programme,
-        three on the Lido SSV cluster.
+        ten on the Lido SSV cluster, all under operator
+        <a href="https://explorer.ssv.network/mainnet/operator/1338" rel="noopener">1338</a>.
       </p>
     </div>
 
@@ -110,76 +119,135 @@
         </div>
       </article>
 
-      <article class="val" id="val-ssv1">
+      <article class="val" id="val-ssv-fleet">
         <div class="val-top">
           <div>
-            <div class="val-name">Lido SSV #1</div>
-            <div class="val-sub">Stakesaurus cluster · operator 1338</div>
+            <div class="val-name">Lido SSV</div>
+            <div class="val-sub">Stakesaurus cluster · operator 1338 · JerCoffeeGang</div>
           </div>
           <span class="pill live" data-status="Live">live</span>
         </div>
         <div class="val-rows">
-          <div class="val-row"><span class="lbl">Validator index</span><span class="num">1787956</span></div>
-          <div class="val-row"><span class="lbl">Balance</span><span class="num amber" data-balance>—</span></div>
-          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH</span></div>
+          <div class="val-row"><span class="lbl">Validators</span><span class="num">10</span></div>
+          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH each</span></div>
+          <div class="val-row"><span class="lbl">Total effective</span><span class="num">320 ETH</span></div>
           <div class="val-row"><span class="lbl">Slashed</span><span class="num green" data-slashed>—</span></div>
-          <div class="val-row"><span class="lbl">Operator</span><span class="num">JerCoffeeGang</span></div>
+          <div class="val-row"><span class="lbl">Earliest activation</span><span class="num">2025-02-16</span></div>
         </div>
-        <div class="pk">0xb0d830c0ba936350d92a5439188451d025c640bf7ab6d0a2887473b6101ccef7f6f9f62df09a314ddea4fa6c8f36886f</div>
+        <div class="pk">0x21cf112dbef964d2c390e9b8f17177bedc081adae4a5751b892d7f554a6cd917</div>
         <div class="val-links">
-          <a class="xlink" href="https://explorer.ssv.network/mainnet/validator/b0d830c0ba936350d92a5439188451d025c640bf7ab6d0a2887473b6101ccef7f6f9f62df09a314ddea4fa6c8f36886f" rel="noopener">SSV explorer ↗</a>
-        </div>
-      </article>
-
-      <article class="val" id="val-ssv2">
-        <div class="val-top">
-          <div>
-            <div class="val-name">Lido SSV #2</div>
-            <div class="val-sub">Stakesaurus cluster · operator 1338</div>
-          </div>
-          <span class="pill live" data-status="Live">live</span>
-        </div>
-        <div class="val-rows">
-          <div class="val-row"><span class="lbl">Validator index</span><span class="num">1787963</span></div>
-          <div class="val-row"><span class="lbl">Balance</span><span class="num amber" data-balance>—</span></div>
-          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH</span></div>
-          <div class="val-row"><span class="lbl">Slashed</span><span class="num green" data-slashed>—</span></div>
-          <div class="val-row"><span class="lbl">Operator</span><span class="num">JerCoffeeGang</span></div>
-        </div>
-        <div class="pk">0xa347eb5761942e31496258cc676c755b0c4300bdb4b197b8511e780d04f6514fed10df0bf401608e29c7c65e9480420e</div>
-        <div class="val-links">
-          <a class="xlink" href="https://explorer.ssv.network/mainnet/validator/a347eb5761942e31496258cc676c755b0c4300bdb4b197b8511e780d04f6514fed10df0bf401608e29c7c65e9480420e" rel="noopener">SSV explorer ↗</a>
-        </div>
-      </article>
-
-      <article class="val" id="val-ssv3">
-        <div class="val-top">
-          <div>
-            <div class="val-name">Lido SSV #3</div>
-            <div class="val-sub">Stakesaurus cluster · operator 1338</div>
-          </div>
-          <span class="pill live" data-status="Live">live</span>
-        </div>
-        <div class="val-rows">
-          <div class="val-row"><span class="lbl">Validator index</span><span class="num">1787962</span></div>
-          <div class="val-row"><span class="lbl">Balance</span><span class="num amber" data-balance>—</span></div>
-          <div class="val-row"><span class="lbl">Effective balance</span><span class="num">32.0 ETH</span></div>
-          <div class="val-row"><span class="lbl">Slashed</span><span class="num green" data-slashed>—</span></div>
-          <div class="val-row"><span class="lbl">Operator</span><span class="num">JerCoffeeGang</span></div>
-        </div>
-        <div class="pk">0x813675ee256700559443591c3f26634aaa370e5790a5b6bfacd7d17212cac9c77434cc91a8cd59c8fb9c52beb38a6526</div>
-        <div class="val-links">
-          <a class="xlink" href="https://explorer.ssv.network/mainnet/validator/813675ee256700559443591c3f26634aaa370e5790a5b6bfacd7d17212cac9c77434cc91a8cd59c8fb9c52beb38a6526" rel="noopener">SSV explorer ↗</a>
+          <a class="xlink" href="https://explorer.ssv.network/mainnet/operator/1338" rel="noopener">operator 1338 ↗</a>
+          <a class="xlink" href="https://explorer.ssv.network/mainnet/operator/1338/history" rel="noopener">history ↗</a>
         </div>
       </article>
 
     </div>
 
+    <div class="fleet">
+      <div class="fleet-head">
+        <div>Index</div>
+        <div>Balance</div>
+        <div>Slashed</div>
+        <div>Activated</div>
+        <div>Public key</div>
+      </div>
+        <div class="fleet-row" id="val-ssv1">
+          <div class="num">1787956</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-02-16</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xb0d830c0ba936350d92a5439188451d025c640bf7ab6d0a2887473b6101ccef7f6f9f62df09a314ddea4fa6c8f36886f" rel="noopener">0xb0d830…36886f ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv2">
+          <div class="num">1787957</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-02-16</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xab1b3169b7e92b1950b6c886cfb106fa2bacc70b79c7ef71df858ca9cb4259e2a87d76177328847b2dd41b4f71c0c755" rel="noopener">0xab1b31…c0c755 ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv3">
+          <div class="num">1787959</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-02-16</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xa5cb3d172fb5fa7802c8bdbff0223d91140566e56680ec98fda0213f0ae72e6cc33772ed135c23a71755809b95abedf0" rel="noopener">0xa5cb3d…abedf0 ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv4">
+          <div class="num">1787960</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-02-16</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0x8aebe95d1996aa6e6612cd69bd32b3b91a913190e443fa91d7e611ce97f8d8a9878824abff66c5cc54d00ec423a1a794" rel="noopener">0x8aebe9…a1a794 ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv5">
+          <div class="num">1787961</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-02-16</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xa8b3afdc94f4d95a0843fde7230a3b431aab0b203d59eca0d7e03660f2b5eed14aa96df564c968098839471234d31bd9" rel="noopener">0xa8b3af…d31bd9 ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv6">
+          <div class="num">1787962</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-02-16</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0x813675ee256700559443591c3f26634aaa370e5790a5b6bfacd7d17212cac9c77434cc91a8cd59c8fb9c52beb38a6526" rel="noopener">0x813675…8a6526 ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv7">
+          <div class="num">1787963</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-02-16</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xa347eb5761942e31496258cc676c755b0c4300bdb4b197b8511e780d04f6514fed10df0bf401608e29c7c65e9480420e" rel="noopener">0xa347eb…80420e ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv8">
+          <div class="num">2118370</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-11-04</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xa01399a504facceef7b079984ba0eace5ee136ddb77e0535c4db109cd8bf0b7bbcaaca32365e1e55dc2e12d29cd27f16" rel="noopener">0xa01399…d27f16 ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv9">
+          <div class="num">2118371</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-11-04</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xb68110287f1d20bb9ff5f56a1c8a8c6049152fc00cc0bc0c36309cfa008655a68737ca5fc99cb028061d61a07cb0d5a6" rel="noopener">0xb68110…b0d5a6 ↗</a>
+          </div>
+        </div>
+        <div class="fleet-row" id="val-ssv10">
+          <div class="num">2118372</div>
+          <div class="num amber" data-balance>—</div>
+          <div class="num green" data-slashed>—</div>
+          <div class="num">2025-11-04</div>
+          <div class="pk-cell">
+            <a class="fleet-link" href="https://explorer.ssv.network/mainnet/validator/0xa48a0990558e25e8b280efa0009078e5a0ebe5bd65bdcb63052d33de6178a96696d6efec2598626c334e464b937a0f63" rel="noopener">0xa48a09…7a0f63 ↗</a>
+          </div>
+        </div>
+    </div>
+
     <p class="note">
       Balances and slashing status refresh from
-      <code>ethereum-beacon-api.publicnode.com</code> when the page loads.
-      The CSM validator was activated in the epoch of 28 February 2026, ahead of the
-      planned March 2026 activation window.
+      <code>ethereum-beacon-api.publicnode.com</code> when the page loads. The ten SSV
+      validators share one cluster and one owner; the CSM validator was activated in the
+      epoch of 28 February 2026.
     </p>
   </section>
 
@@ -215,7 +283,7 @@
       <div class="proof">
         <h3>Scope &amp; contract</h3>
         <div class="meta">the <code>echo</code> target's specification</div>
-        <p style="font-size:14px;color:var(--fg-dim);margin:0 0 12px">
+        <p class="proof-lede">
           The scope pins the observable claim: no escape expansion, no hyphen-led
           operands, NUL-free arguments, all operand bytes preserved including empty
           operands. Eleven fixtures were checked against GNU coreutils <code>echo</code>
@@ -225,7 +293,7 @@
           <img src="https://github.com/jen117-droid/lefttoprove/actions/workflows/verify.yml/badge.svg?branch=badge-scope" alt="Scope validation status">
           <span class="ci-name">Scope validation</span>
         </div>
-        <div class="val-links" style="margin-top:10px">
+        <div class="val-links val-links-spaced">
           <a class="xlink" href="https://github.com/bloom-directory/lefttoprove/pull/27" rel="noopener">Upstream scope PR #27 ↗</a>
           <a class="xlink" href="https://github.com/jen117-droid/lefttoprove/pull/4" rel="noopener">Proof PR #4 ↗</a>
         </div>
@@ -403,7 +471,7 @@
 
 <footer class="site">
   <div class="wrap">
-    <div>Jeremiah O'Sullivan — Kerry, Ireland</div>
+    <div>Jeremiah O'Sullivan — Ireland</div>
     <div class="foot-links">
       <a href="https://github.com/jer117" rel="noopener">GitHub</a>
       <a href="https://bloom.directory/" rel="noopener">Bloom</a>

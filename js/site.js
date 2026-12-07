@@ -15,8 +15,15 @@
   var VALIDATORS = [
     { id: "val-csm", key: "0xb58e180e2946da6c556f285b56b0705e29c388c3ebebac867a4c97d64c57d70000953f10524044d8bfc39702fb9cd269" },
     { id: "val-ssv1", key: "0xb0d830c0ba936350d92a5439188451d025c640bf7ab6d0a2887473b6101ccef7f6f9f62df09a314ddea4fa6c8f36886f" },
-    { id: "val-ssv2", key: "0xa347eb5761942e31496258cc676c755b0c4300bdb4b197b8511e780d04f6514fed10df0bf401608e29c7c65e9480420e" },
-    { id: "val-ssv3", key: "0x813675ee256700559443591c3f26634aaa370e5790a5b6bfacd7d17212cac9c77434cc91a8cd59c8fb9c52beb38a6526" }
+    { id: "val-ssv2", key: "0xab1b3169b7e92b1950b6c886cfb106fa2bacc70b79c7ef71df858ca9cb4259e2a87d76177328847b2dd41b4f71c0c755" },
+    { id: "val-ssv3", key: "0xa5cb3d172fb5fa7802c8bdbff0223d91140566e56680ec98fda0213f0ae72e6cc33772ed135c23a71755809b95abedf0" },
+    { id: "val-ssv4", key: "0x8aebe95d1996aa6e6612cd69bd32b3b91a913190e443fa91d7e611ce97f8d8a9878824abff66c5cc54d00ec423a1a794" },
+    { id: "val-ssv5", key: "0xa8b3afdc94f4d95a0843fde7230a3b431aab0b203d59eca0d7e03660f2b5eed14aa96df564c968098839471234d31bd9" },
+    { id: "val-ssv6", key: "0x813675ee256700559443591c3f26634aaa370e5790a5b6bfacd7d17212cac9c77434cc91a8cd59c8fb9c52beb38a6526" },
+    { id: "val-ssv7", key: "0xa347eb5761942e31496258cc676c755b0c4300bdb4b197b8511e780d04f6514fed10df0bf401608e29c7c65e9480420e" },
+    { id: "val-ssv8", key: "0xa01399a504facceef7b079984ba0eace5ee136ddb77e0535c4db109cd8bf0b7bbcaaca32365e1e55dc2e12d29cd27f16" },
+    { id: "val-ssv9", key: "0xb68110287f1d20bb9ff5f56a1c8a8c6049152fc00cc0bc0c36309cfa008655a68737ca5fc99cb028061d61a07cb0d5a6" },
+    { id: "val-ssv10", key: "0xa48a0990558e25e8b280efa0009078e5a0ebe5bd65bdcb63052d33de6178a96696d6efec2598626c334e464b937a0f63" }
   ];
 
   function fmtBalance(gwei) {
@@ -25,9 +32,13 @@
   }
 
   function setPill(el, text, cls) {
+    if (!el) return;
     el.textContent = text;
     el.className = "pill " + cls;
   }
+
+  // Live totals across every validator, so the hero figures are not baked in.
+  var TOTALS = { live: 0, slashed: 0, balance: 0, seen: 0 };
 
   function paint(entry, data) {
     var card = document.getElementById(entry.id);
@@ -59,6 +70,28 @@
     if (slashEl) {
       slashEl.textContent = v.slashed ? "YES" : "no";
       slashEl.className = "num " + (v.slashed ? "" : "green");
+    }
+
+    TOTALS.seen += 1;
+    if (active) TOTALS.live += 1;
+    if (v.slashed) TOTALS.slashed += 1;
+    TOTALS.balance += Number(data.data.balance) / 1e9;
+
+    if (TOTALS.seen === VALIDATORS.length) paintTotals();
+  }
+
+  function paintTotals() {
+    var countEl = document.getElementById("s-valcount");
+    if (countEl) countEl.textContent = String(TOTALS.live);
+
+    var stakeEl = document.getElementById("s-stake");
+    if (stakeEl) stakeEl.textContent = TOTALS.balance.toFixed(2);
+
+    var subEl = document.getElementById("s-stakesub");
+    if (subEl) {
+      subEl.textContent = TOTALS.slashed === 0
+        ? "across CSM and SSV, none slashed"
+        : "across CSM and SSV, " + TOTALS.slashed + " slashed";
     }
   }
 
@@ -135,6 +168,30 @@
       list.appendChild(a);
     });
   }
+
+  // ---- clickjacking ----------------------------------------------------
+  //
+  // GitHub Pages cannot set an X-Frame-Options response header, and the CSP
+  // `frame-ancestors` directive is ignored when the policy is delivered via
+  // <meta http-equiv> (CSP3 6.7.3.1). This is the remaining mitigation: refuse
+  // to render inside a cross-origin frame.
+  function blockFraming() {
+    if (window.top === window.self) return;
+    try {
+      if (window.top.location.hostname === window.location.hostname) return;
+    } catch (e) {
+      // Cross-origin parent: we are being framed by a different site.
+    }
+    document.documentElement.textContent = "";
+    document.documentElement.appendChild(
+      document.createTextNode("This page refuses to render inside a frame.")
+    );
+  }
+
+  blockFraming();
+  window.addEventListener("message", function (e) {
+    if (e.data === "hermes-frame-check") blockFraming();
+  });
 
   renderRepos();
   loadValidators();

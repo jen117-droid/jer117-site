@@ -91,7 +91,7 @@
     ["docker-symbiotic", "Dockerfile", "Symbiotic is a shared security protocol."],
     ["finality-provider", "Dockerfile", "Image for the babylon finality provider."],
     ["eth-peer-manager", "Go", "Sidecar service using the admin namespace api to check peer availability."],
-    ["eth-ansible-apisix-arm", "Shell", "Ansible role for apisix built for arm."],
+    ["eth-ansible-apisix-etcd-arm", "Shell", "Ansible role for apisix built for arm."],
     ["ansible-elixir", "Shell", "Ansible role for elixir nodes."],
     ["ansible-osmosis", "Jinja", "Ansible role for an osmosis validator."],
     ["ansible-zetachain", "Jinja", "Ansible role to manage my zetachain validator."],

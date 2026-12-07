@@ -93,6 +93,14 @@
         ? "across CSM and SSV, none slashed"
         : "across CSM and SSV, " + TOTALS.slashed + " slashed";
     }
+
+    // The SSV summary card covers ten validators, so its slashing figure is
+    // aggregated across the fleet rather than read off a single validator.
+    var ssvSlash = document.getElementById("ssv-slashed");
+    if (ssvSlash) {
+      ssvSlash.textContent = TOTALS.slashed === 0 ? "no" : TOTALS.slashed + " YES";
+      ssvSlash.className = "num " + (TOTALS.slashed === 0 ? "green" : "");
+    }
   }
 
   function loadValidators() {

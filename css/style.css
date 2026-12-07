@@ -475,6 +475,103 @@ footer.site a:hover { color: var(--cyan); }
   html { scroll-behavior: auto; }
 }
 
+/* ---- the essay ------------------------------------------------------- */
+
+.essay {
+  max-width: 74ch;
+  font-size: 15.5px;
+  line-height: 1.75;
+  color: var(--fg-dim);
+}
+
+.essay > p { margin: 0 0 1.25em; }
+
+.essay-src {
+  font-family: var(--mono);
+  font-size: 12.5px;
+  margin-bottom: 2em !important;
+}
+
+.essay-src a { color: var(--fg-dim); }
+
+.essay > p:first-of-type {
+  font-size: 17px;
+  color: var(--fg);
+}
+
+.essay-img {
+  margin: 2.2em 0;
+}
+
+.essay-img img {
+  display: block;
+  width: 100%;
+  height: auto;
+  border: 1px solid var(--line);
+  border-radius: var(--radius);
+}
+
+.essay-img figcaption {
+  margin-top: 10px;
+  font-size: 12px;
+  color: var(--fg-faint);
+  font-family: var(--mono);
+}
+
+.essay-img figcaption a { color: var(--fg-dim); }
+
+.essay-quote {
+  margin: 2.2em 0;
+  padding: 4px 0 4px 22px;
+  border-left: 2px solid var(--accent);
+}
+
+.essay-quote p {
+  margin: 0 0 .5em;
+  font-family: var(--mono);
+  font-size: 15px;
+  line-height: 1.7;
+  color: var(--fg);
+}
+
+.essay-quote cite {
+  font-style: normal;
+  font-size: 12.5px;
+  color: var(--fg-faint);
+}
+
+.essay-refs {
+  margin-top: 3em;
+  padding-top: 1.4em;
+  border-top: 1px solid var(--line);
+}
+
+.essay-refs h3 {
+  font-size: 12px;
+  letter-spacing: .08em;
+  text-transform: uppercase;
+  color: var(--fg-faint);
+  margin: 0 0 .8em;
+  font-weight: 600;
+}
+
+.essay-refs ol {
+  margin: 0;
+  padding-left: 1.4em;
+  font-size: 13px;
+  line-height: 1.65;
+  color: var(--fg-faint);
+}
+
+.essay-refs li { margin-bottom: .5em; }
+
+.essay-refs a { word-break: break-word; }
+
+@media (max-width: 700px) {
+  .essay { font-size: 15px; }
+  .essay > p:first-of-type { font-size: 16px; }
+}
+
 /* Layout helpers — these live in the stylesheet rather than inline so the
    Content-Security-Policy can use style-src 'self' with no 'unsafe-inline'. */
 .stats-spaced { margin-top: 44px; }
